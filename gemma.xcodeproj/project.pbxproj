@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3E3FD44E2F0BFF0900FBD179 /* gemma2-2b-it-gpu-int8.bin in Resources */ = {isa = PBXBuildFile; fileRef = 3E3FD44D2F0BFF0900FBD179 /* gemma2-2b-it-gpu-int8.bin */; };
+		E85F42E768F1F2930D4B5FCA /* Pods_gemma.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3B6A6AA844855B87AFAF1030 /* Pods_gemma.framework */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		3ECFC19D2F0BE233004BF67B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,9 +29,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		2D78BCF0D2599CB40132C336 /* Pods-gemma.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-gemma.release.xcconfig"; path = "Target Support Files/Pods-gemma/Pods-gemma.release.xcconfig"; sourceTree = "<group>"; };
+		3B6A6AA844855B87AFAF1030 /* Pods_gemma.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_gemma.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E3FD44D2F0BFF0900FBD179 /* gemma2-2b-it-gpu-int8.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = "gemma2-2b-it-gpu-int8.bin"; sourceTree = "<group>"; };
 		3ECFC18D2F0BE230004BF67B /* gemma.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = gemma.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3ECFC19C2F0BE233004BF67B /* gemmaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = gemmaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3ECFC1A62F0BE233004BF67B /* gemmaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = gemmaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C817D82E28496963A28AD7A /* Pods-gemma.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-gemma.debug.xcconfig"; path = "Target Support Files/Pods-gemma/Pods-gemma.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -52,6 +61,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E85F42E768F1F2930D4B5FCA /* Pods_gemma.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -75,10 +85,13 @@
 		3ECFC1842F0BE230004BF67B = {
 			isa = PBXGroup;
 			children = (
+				3E3FD44D2F0BFF0900FBD179 /* gemma2-2b-it-gpu-int8.bin */,
 				3ECFC18F2F0BE230004BF67B /* gemma */,
 				3ECFC19F2F0BE233004BF67B /* gemmaTests */,
 				3ECFC1A92F0BE233004BF67B /* gemmaUITests */,
 				3ECFC18E2F0BE230004BF67B /* Products */,
+				A85A6D792841BC0CBD971227 /* Pods */,
+				53DAE648898798F9741D92E4 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -92,6 +105,23 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		53DAE648898798F9741D92E4 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3B6A6AA844855B87AFAF1030 /* Pods_gemma.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A85A6D792841BC0CBD971227 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				4C817D82E28496963A28AD7A /* Pods-gemma.debug.xcconfig */,
+				2D78BCF0D2599CB40132C336 /* Pods-gemma.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -99,6 +129,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3ECFC1B02F0BE233004BF67B /* Build configuration list for PBXNativeTarget "gemma" */;
 			buildPhases = (
+				68B8B7F5666B48C0A03001A8 /* [CP] Check Pods Manifest.lock */,
 				3ECFC1892F0BE230004BF67B /* Sources */,
 				3ECFC18A2F0BE230004BF67B /* Frameworks */,
 				3ECFC18B2F0BE230004BF67B /* Resources */,
@@ -111,8 +142,6 @@
 				3ECFC18F2F0BE230004BF67B /* gemma */,
 			);
 			name = gemma;
-			packageProductDependencies = (
-			);
 			productName = gemma;
 			productReference = 3ECFC18D2F0BE230004BF67B /* gemma.app */;
 			productType = "com.apple.product-type.application";
@@ -134,8 +163,6 @@
 				3ECFC19F2F0BE233004BF67B /* gemmaTests */,
 			);
 			name = gemmaTests;
-			packageProductDependencies = (
-			);
 			productName = gemmaTests;
 			productReference = 3ECFC19C2F0BE233004BF67B /* gemmaTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -157,8 +184,6 @@
 				3ECFC1A92F0BE233004BF67B /* gemmaUITests */,
 			);
 			name = gemmaUITests;
-			packageProductDependencies = (
-			);
 			productName = gemmaUITests;
 			productReference = 3ECFC1A62F0BE233004BF67B /* gemmaUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
@@ -212,6 +237,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3E3FD44E2F0BFF0900FBD179 /* gemma2-2b-it-gpu-int8.bin in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -230,6 +256,31 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		68B8B7F5666B48C0A03001A8 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-gemma-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		3ECFC1892F0BE230004BF67B /* Sources */ = {
@@ -392,12 +443,14 @@
 		};
 		3ECFC1B12F0BE233004BF67B /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4C817D82E28496963A28AD7A /* Pods-gemma.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SG35S6T46B;
+				DEVELOPMENT_TEAM = M7N837WUB4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -410,8 +463,9 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.beehyv.gemma;
+				PRODUCT_BUNDLE_IDENTIFIER = com.beehyv.gemma2026;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -424,12 +478,14 @@
 		};
 		3ECFC1B22F0BE233004BF67B /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2D78BCF0D2599CB40132C336 /* Pods-gemma.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SG35S6T46B;
+				DEVELOPMENT_TEAM = M7N837WUB4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -442,8 +498,9 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.beehyv.gemma;
+				PRODUCT_BUNDLE_IDENTIFIER = com.beehyv.gemma2026;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
