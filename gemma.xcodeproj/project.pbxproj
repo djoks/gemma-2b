@@ -220,6 +220,8 @@
 			);
 			mainGroup = 3ECFC1842F0BE230004BF67B;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3ECFC18E2F0BE230004BF67B /* Products */;
 			projectDirPath = "";
