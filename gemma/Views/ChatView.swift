@@ -6,11 +6,13 @@
 //
 
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// Main chat interface for interacting with Gemma
 struct ChatView: View {
     @State private var viewModel = ChatViewModel()
     @FocusState private var isInputFocused: Bool
+    @State private var isShowingFilePicker = false
 
     var body: some View {
         NavigationStack {
@@ -29,6 +31,13 @@ struct ChatView: View {
                         Button("Clear", action: viewModel.clearChat)
                     }
                 }
+            }
+            .fileImporter(
+                isPresented: $isShowingFilePicker,
+                allowedContentTypes: [.pdf, .plainText, UTType(filenameExtension: "md") ?? .plainText],
+                allowsMultipleSelection: false
+            ) { result in
+                handleFileImport(result)
             }
             .alert("Error", isPresented: .init(
                 get: { viewModel.errorMessage != nil },
@@ -78,9 +87,37 @@ struct ChatView: View {
 
     private var chatContent: some View {
         VStack(spacing: 0) {
+            // Attached document banner
+            if viewModel.hasAttachedDocument {
+                attachedDocumentBanner
+            }
+
             messagesList
             inputBar
         }
+    }
+
+    private var attachedDocumentBanner: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "doc.fill")
+                .font(.caption)
+                .foregroundStyle(.blue)
+
+            Text(viewModel.attachedDocumentName ?? "Document")
+                .font(.caption)
+                .fontWeight(.medium)
+                .lineLimit(1)
+
+            Spacer()
+
+            Button(action: viewModel.removeAttachedDocument) {
+                Image(systemName: "xmark.circle.fill")
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .background(Color.blue.opacity(0.1))
     }
 
     private var messagesList: some View {
@@ -128,7 +165,7 @@ struct ChatView: View {
                 .font(.title2)
                 .fontWeight(.medium)
 
-            Text("Ask Gemma anything. All processing happens locally on your device.")
+            Text("Ask Gemma anything. Tap + to attach a document for questions about its content.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -137,7 +174,16 @@ struct ChatView: View {
     }
 
     private var inputBar: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 8) {
+            // Plus button for attaching documents
+            Button(action: { isShowingFilePicker = true }) {
+                Image(systemName: viewModel.hasAttachedDocument ? "doc.fill" : "plus.circle.fill")
+                    .font(.system(size: 24))
+                    .foregroundStyle(viewModel.hasAttachedDocument ? .blue : .gray)
+            }
+            .disabled(viewModel.isProcessingDocument)
+
+            // Text input
             TextField("Message", text: $viewModel.inputText, axis: .vertical)
                 .textFieldStyle(.plain)
                 .padding(.horizontal, 16)
@@ -148,9 +194,10 @@ struct ChatView: View {
                 .focused($isInputFocused)
                 .onSubmit { sendMessage() }
 
+            // Send button
             Button(action: sendMessage) {
                 Image(systemName: "arrow.up.circle.fill")
-                    .font(.system(size: 32))
+                    .font(.system(size: 28))
                     .foregroundStyle(canSend ? .blue : .gray)
             }
             .disabled(!canSend)
@@ -174,6 +221,17 @@ struct ChatView: View {
         guard canSend else { return }
         isInputFocused = false
         Task { await viewModel.sendMessage() }
+    }
+
+    private func handleFileImport(_ result: Result<[URL], Error>) {
+        switch result {
+        case .success(let urls):
+            if let url = urls.first {
+                Task { await viewModel.attachDocument(from: url) }
+            }
+        case .failure(let error):
+            viewModel.setError(error.localizedDescription)
+        }
     }
 }
 
